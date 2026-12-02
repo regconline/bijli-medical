@@ -1,0 +1,88 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", ui-serif, Georgia, serif;
+
+  --color-sage-50: #f3f7f4;
+  --color-sage-100: #e3ede6;
+  --color-sage-200: #c7dbcd;
+  --color-sage-300: #a3c2ad;
+  --color-sage-400: #7fa58b;
+  --color-sage-500: #649074;
+  --color-sage-600: #4e755c;
+  --color-sage-700: #3f5d4a;
+  --color-sage-800: #344b3d;
+  --color-sage-900: #2b3e33;
+
+  --color-lime-50: #f6f9ee;
+  --color-lime-100: #ebf2d8;
+  --color-lime-200: #d8e6b3;
+  --color-lime-300: #bfd585;
+  --color-lime-400: #a6c35f;
+  --color-lime-500: #8cab45;
+  --color-lime-600: #6e8a33;
+
+  --color-charcoal-700: #3a433f;
+  --color-charcoal-800: #262e2b;
+  --color-charcoal-900: #1a201e;
+  --color-ink: #1c2230;
+
+  --color-cream: #fafaf6;
+  --color-paper: #f4f5ef;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-cream);
+  color: var(--color-charcoal-800);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  letter-spacing: -0.015em;
+}
+
+.eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+/* zig-zag triangle band inspired by the logo ring */
+.tri-band {
+  height: 14px;
+  background-image:
+    linear-gradient(135deg, var(--color-lime-400) 25%, transparent 25%),
+    linear-gradient(225deg, var(--color-sage-600) 25%, transparent 25%);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 0;
+  background-repeat: repeat-x;
+}
+
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-lime-500);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
